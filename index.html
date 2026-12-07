@@ -7,8 +7,527 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a-scene>
-      <a-box position="0 1.6 -3" color="#999"></a-box>
+    <a-scene
+      fog="type: exponential; color: #22252D; density: 0.1"
+      background="color: #22252D"
+    >
+      <!-- Lumière ambiante faible -->
+      <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
+
+      <!-- Joueur : départ entre les rangées -->
+      <a-camera
+        position="7 1.6 12.5"
+        wasd-controls="acceleration: 30"
+      ></a-camera>
+
+      <!-- SOL -->
+      <a-plane
+        position="12.5 0 12.5"
+        rotation="-90 0 0"
+        width="25"
+        height="25"
+        color="#8a8678"
+      ></a-plane>
+
+      <!-- MURS (très hauts, le fog cache le sommet) -->
+      <a-box
+        position="12.5 50 -0.15"
+        width="25.6"
+        height="100"
+        depth="0.3"
+        color="#8f8c7a"
+      ></a-box>
+      <a-box
+        position="12.5 50 25.15"
+        width="25.6"
+        height="100"
+        depth="0.3"
+        color="#8f8c7a"
+      ></a-box>
+      <a-box
+        position="-0.15 50 12.5"
+        width="0.3"
+        height="100"
+        depth="25"
+        color="#8f8c7a"
+      ></a-box>
+      <a-box
+        position="25.15 50 12.5"
+        width="0.3"
+        height="100"
+        depth="25"
+        color="#8f8c7a"
+      ></a-box>
+
+      <!-- PILIERS 2m x 2m -->
+      <a-box
+        position="1 50 1"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="12.5 50 1"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="24 50 1"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="1 50 12.5"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="12.5 50 12.5"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="24 50 12.5"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="1 50 24"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="12.5 50 24"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+      <a-box
+        position="24 50 24"
+        width="2"
+        height="100"
+        depth="2"
+        color="#a09c8a"
+      ></a-box>
+
+      <!-- ÉTAGÈRES (hauteur 100, profondeur 0.8 m) -->
+      <!-- haut -->
+      <a-box
+        position="6.67 50 0.4"
+        width="8.78"
+        height="100"
+        depth="0.8"
+        color="#b0ac9c"
+      ></a-box>
+      <a-box
+        position="18.24 50 0.4"
+        width="8.78"
+        height="100"
+        depth="0.8"
+        color="#b0ac9c"
+      ></a-box>
+      <!-- mur gauche -->
+      <a-box
+        position="0.4 50 6.775"
+        width="0.8"
+        height="100"
+        depth="8.75"
+        color="#b0ac9c"
+      ></a-box>
+      <!-- doubles haut gauche / droite -->
+      <a-box
+        position="6.79 50 4.8"
+        width="8.78"
+        height="100"
+        depth="1.6"
+        color="#9c9889"
+      ></a-box>
+      <a-box
+        position="6.79 50 8.85"
+        width="8.78"
+        height="100"
+        depth="1.6"
+        color="#9c9889"
+      ></a-box>
+      <a-box
+        position="18.19 50 4.8"
+        width="8.78"
+        height="100"
+        depth="1.6"
+        color="#9c9889"
+      ></a-box>
+      <a-box
+        position="18.19 50 8.85"
+        width="8.78"
+        height="100"
+        depth="1.6"
+        color="#9c9889"
+      ></a-box>
+      <!-- bas gauche -->
+      <a-box
+        position="4.4 50 18.2"
+        width="1.6"
+        height="100"
+        depth="8.8"
+        color="#b0ac9c"
+      ></a-box>
+      <a-box
+        position="8.4 50 15.945"
+        width="1.6"
+        height="100"
+        depth="4.29"
+        color="#6e6b62"
+      ></a-box>
+      <a-box
+        position="8.4 50 20.445"
+        width="1.6"
+        height="100"
+        depth="4.29"
+        color="#6e6b62"
+      ></a-box>
+      <a-box
+        position="0.4 50 16"
+        width="0.8"
+        height="100"
+        depth="4.29"
+        color="#6e6b62"
+      ></a-box>
+      <a-box
+        position="0.4 50 20.445"
+        width="0.8"
+        height="100"
+        depth="4.29"
+        color="#6e6b62"
+      ></a-box>
+      <a-box
+        position="12.5 50 15.945"
+        width="1.6"
+        height="100"
+        depth="4.29"
+        color="#6e6b62"
+      ></a-box>
+      <!-- contre le mur du bas -->
+      <a-box
+        position="6.7 50 24.6"
+        width="8.8"
+        height="100"
+        depth="0.8"
+        color="#b0ac9c"
+      ></a-box>
+      <a-box
+        position="17.8 50 24.6"
+        width="4.2"
+        height="100"
+        depth="0.8"
+        color="#6e6b62"
+      ></a-box>
+
+      <!-- PORTE (0,8 m) dans le mur du bas -->
+      <a-box
+        position="22.2 1.05 24.94"
+        width="0.8"
+        height="2.1"
+        depth="0.12"
+        color="#4a3526"
+      ></a-box>
+
+      <!-- LUMIÈRES JAUNES (flottent à 2,8 m, éclairage réduit) -->
+      <!-- horizontales gauche -->
+      <a-box
+        position="6.79 2.8 2.745"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="6.79 2.8 6.845"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="6.79 2.8 10.875"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <!-- horizontales droite -->
+      <a-box
+        position="18.19 2.8 2.745"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="18.19 2.8 6.845"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="18.19 2.8 10.875"
+        width="8.78"
+        height="0.06"
+        depth="0.25"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <!-- verticales bas gauche -->
+      <a-box
+        position="2.305 2.8 18.2"
+        width="0.25"
+        height="0.06"
+        depth="8.8"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="6.405 2.8 18.2"
+        width="0.25"
+        height="0.06"
+        depth="8.8"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <a-box
+        position="10.505 2.8 18.2"
+        width="0.25"
+        height="0.06"
+        depth="8.8"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.3"
+          distance="7"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-box>
+      <!-- lampe ronde au-dessus du tapis -->
+      <a-sphere
+        position="18.3 2.6 18.2"
+        radius="0.4"
+        color="#ffe48a"
+        material="shader: flat"
+      >
+        <a-light
+          type="point"
+          color="#ffdf8a"
+          intensity="0.35"
+          distance="8"
+          position="0 -0.3 0"
+        ></a-light>
+      </a-sphere>
+
+      <!-- TAPIS -->
+      <a-box
+        position="18.325 0.015 18.325"
+        width="8.55"
+        height="0.03"
+        depth="8.55"
+        color="#6b3a35"
+      ></a-box>
+
+      <!-- PIÉDESTAUX 1m x 1m -->
+      <a-box
+        position="14.7 0.5 14.6"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="16.5 0.5 14.6"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="18.3 0.5 14.6"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="21.9 0.5 14.6"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+
+      <a-box
+        position="14.7 0.5 16.4"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="16.5 0.5 16.4"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="21.9 0.5 16.4"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+
+      <a-box
+        position="14.7 0.5 18.2"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="16.5 0.5 18.2"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="21.9 0.5 18.2"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+
+      <a-box
+        position="21.9 0.5 20"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+
+      <a-box
+        position="14.7 0.5 21.85"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="16.5 0.5 21.85"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="18.3 0.5 21.85"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
+      <a-box
+        position="21.9 0.5 21.85"
+        width="1"
+        height="1"
+        depth="1"
+        color="#d8d3c4"
+      ></a-box>
     </a-scene>
   </body>
 </html>
