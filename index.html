@@ -12,18 +12,18 @@
       background="color: #22252D"
     >
       <!-- Caméra -->
-      <a-entity id="rig" position="19.9 0 19.90" rotation="0 -156 0">
-        <a-entity id="tete" camera look-controls position="0 1.6 0"></a-entity>
+      <a-entity id="rig" position="19.9 0 19.90" rotation="0 45 0">
+        <a-entity
+          id="tete"
+          camera
+          look-controls
+          wasd-controls
+          position="0 1.6 0"
+        ></a-entity>
       </a-entity>
 
       <!-- Lumière ambiante faible -->
       <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
-
-      <!-- Joueur : départ entre les rangées -->
-      <a-camera
-        position="7 1.6 12.5"
-        wasd-controls="acceleration: 30"
-      ></a-camera>
 
       <!-- SOL -->
       <a-plane
