@@ -11,6 +11,11 @@
       fog="type: exponential; color: #22252D; density: 0.1"
       background="color: #22252D"
     >
+      <!-- Caméra -->
+      <a-entity id="rig" position="19.9 0 19.90" rotation="0 -156 0">
+        <a-entity id="tete" camera look-controls position="0 1.6 0"></a-entity>
+      </a-entity>
+
       <!-- Lumière ambiante faible -->
       <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
 
