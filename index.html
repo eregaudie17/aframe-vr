@@ -11,6 +11,19 @@
       fog="type: exponential; color: #22252D; density: 0.1"
       background="color: #22252D"
     >
+      <!-- Modèles 3D -->
+      <a-assets timeout="10000">
+        <a-asset-item
+          id="s-etagere-glb"
+          src="models/etagere-s.glb"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="l-etagere-glb"
+          src="models/etagere-l.glb"
+        ></a-asset-item>
+      </a-assets>
+
       <!-- Caméra -->
       <a-entity id="rig" position="19.9 0 19.90" rotation="0 45 0">
         <a-entity
@@ -183,48 +196,41 @@
         color="#9c9889"
       ></a-box>
       <!-- bas gauche -->
-      <a-box
-        position="4.4 50 18.2"
-        width="1.6"
-        height="100"
-        depth="8.8"
-        color="#b0ac9c"
-      ></a-box>
-      <a-box
-        position="8.4 50 15.945"
-        width="1.6"
-        height="100"
-        depth="4.29"
-        color="#6e6b62"
-      ></a-box>
-      <a-box
-        position="8.4 50 20.445"
-        width="1.6"
-        height="100"
-        depth="4.29"
-        color="#6e6b62"
-      ></a-box>
-      <a-box
-        position="0.4 50 16"
-        width="0.8"
-        height="100"
-        depth="4.29"
-        color="#6e6b62"
-      ></a-box>
-      <a-box
-        position="0.4 50 20.445"
-        width="0.8"
-        height="100"
-        depth="4.29"
-        color="#6e6b62"
-      ></a-box>
-      <a-box
-        position="12.5 50 15.945"
-        width="1.6"
-        height="100"
-        depth="4.29"
-        color="#6e6b62"
-      ></a-box>
+      <a-entity position="4.740 10.180 18.5">
+        <a-gltf-model src="#l-etagere-glb"></a-gltf-model>
+      </a-entity>
+      <a-entity position="3.740 10.180 18.5" rotation="0 180 0">
+        <a-gltf-model src="#l-etagere-glb"></a-gltf-model>
+      </a-entity>
+
+      <a-entity position="8.860 10.4 15.945">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+      <a-entity position="8.860 10.4 20.445">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+
+      <a-entity position="7.860 10.4 15.945" rotation="0 180 0">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+      <a-entity position="7.860 10.4 20.445" rotation="0 180 0">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+
+      <a-entity position="0.5 10.4 15.945">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+      <a-entity position="0.5 10.4 20.445">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+
+      <a-entity position="13 10.4 15.945">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+      <a-entity position="12 10.4 15.945" rotation="0 180 0">
+        <a-gltf-model src="#s-etagere-glb"></a-gltf-model>
+      </a-entity>
+
       <!-- contre le mur du bas -->
       <a-box
         position="6.7 50 24.6"
