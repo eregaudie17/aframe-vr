@@ -7,38 +7,37 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a-entity scale="0.5 0.5 0.5" position="0 0 0">
-      <a-scene
-        fog="type: exponential; color: #22252D; density: 0.1"
-        background="color: #22252D"
-      >
-        <!-- Modèles 3D -->
-        <a-assets timeout="10000">
-          <a-asset-item
-            id="s-etagere-glb"
-            src="models/etagere-s.glb"
-          ></a-asset-item>
+    <a-scene
+      fog="type: exponential; color: #22252D; density: 0.1"
+      background="color: #22252D"
+    >
+      <!-- Modèles 3D -->
+      <a-assets timeout="10000">
+        <a-asset-item
+          id="s-etagere-glb"
+          src="models/etagere-s.glb"
+        ></a-asset-item>
 
-          <a-asset-item
-            id="l-etagere-glb"
-            src="models/etagere-l.glb"
-          ></a-asset-item>
-        </a-assets>
+        <a-asset-item
+          id="l-etagere-glb"
+          src="models/etagere-l.glb"
+        ></a-asset-item>
+      </a-assets>
 
-        <!-- Caméra -->
-        <a-entity id="rig" position="19.9 0 19.90" rotation="0 45 0">
-          <a-entity
-            id="tete"
-            camera
-            look-controls
-            wasd-controls
-            position="0 1.6 0"
-          ></a-entity>
-        </a-entity>
+      <!-- Caméra -->
+      <a-entity id="rig" position="15.140 0 15.550" rotation="0 45 0">
+        <a-entity
+          id="tete"
+          camera
+          look-controls
+          wasd-controls
+          position="0 1.6 0"
+        ></a-entity>
+      </a-entity>
 
-        <!-- Lumière ambiante faible -->
-        <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
-
+      <!-- Lumière ambiante faible -->
+      <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
+      <a-entity scale="0.75 0.75 0.75" position="0 0 0">
         <!-- SOL -->
         <a-plane
           position="12.5 0 12.5"
@@ -407,7 +406,7 @@
         </a-box>
         <!-- lampe ronde au-dessus du tapis -->
         <a-sphere
-          position="18.3 2.6 18.2"
+          position="18.3 4 18.2"
           radius="0.4"
           color="#ffe48a"
           material="shader: flat"
@@ -547,7 +546,7 @@
           depth="1"
           color="#d8d3c4"
         ></a-box>
-      </a-scene>
-    </a-entity>
+      </a-entity>
+    </a-scene>
   </body>
 </html>
