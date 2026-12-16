@@ -7,6 +7,10 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
+    <div id="ecran-entree">
+      <p>METTEZ UN CASQUE AUDIO</p>
+      <button id="btn-entrer">ENTRER DANS LE LIEU</button>
+    </div>
     <a-scene
       fog="type: exponential; color: #22252D; density: 0.15"
       background="color: #22252D"
@@ -27,11 +31,29 @@
           id="lumiere-ronde"
           src="models/lumiere-ronde.glb"
         ></a-asset-item>
+
+        <a-asset-item id="files-glb" src="models/files.glb"></a-asset-item>
+
+        <a-asset-item id="couch-glb" src="models/couch.glb"></a-asset-item>
+
+        <audio id="son-fond" src="sounds/fond.mp3" preload="auto"></audio>
+        <audio
+          id="son-electrique"
+          src="sounds/electrique.mp3"
+          preload="auto"
+        ></audio>
+        <audio id="son-boom" src="sounds/boom.mp3" preload="auto"></audio>
+        <audio
+          id="son-lumiere-zap"
+          src="sounds/lumiere_zap.mp3"
+          preload="auto"
+        ></audio>
       </a-assets>
 
       <!-- Caméra -->
       <a-entity id="rig" position="10 0 10" rotation="0 45 0">
         <a-entity
+          sound="src: #son-fond; autoplay: true; loop: true; volume: 0.2"
           id="tete"
           camera
           look-controls
@@ -42,6 +64,17 @@
 
       <!-- Lumière ambiante faible -->
       <a-light type="ambient" color="#38393F" intensity="0.6"></a-light>
+
+      <a-entity position="10 1.5 11.5">
+        <a-entity
+          id="son-boom-zone"
+          sound="src: #son-boom; autoplay: false; volume: 5"
+        ></a-entity>
+        <a-entity
+          id="son-lumiere-zap-zone"
+          sound="src: #son-lumiere-zap; autoplay: false; volume: 1"
+        ></a-entity>
+      </a-entity>
 
       <a-entity scale="0.5 0.5 0.5" position="0 0 0">
         <!-- SOL -->
@@ -251,12 +284,28 @@
 
         <!-- PORTE (0,8 m) dans le mur du bas -->
         <a-box
-          position="21.5 2 24.94"
-          width="1.6"
+          position="21.168 2 24.94"
+          width="2"
           height="4.2"
           depth="0.24"
           color="#4a3526"
-        ></a-box>
+        >
+          <a-box
+            position="0 0 -0.007"
+            width="1.8"
+            height="4"
+            depth="0.24"
+            color="#a44c4c"
+          ></a-box>
+          <a-sphere radius="0.070" position="-0.676 0 -0.177"></a-sphere>
+          <a-box
+            position="0 -1.338 -0.035"
+            width="1.8"
+            height="1.360"
+            depth="0.240"
+            color="#8f8c7a"
+          ></a-box>
+        </a-box>
 
         <!-- LUMIÈRES JAUNES (flottent à 2,8 m, éclairage réduit) -->
         <!-- horizontales gauche -->
@@ -269,6 +318,8 @@
             depth="0.3"
             color="#171717"
             material="shader: flat"
+            class="son-electrique"
+            sound="src: #son-electrique; autoplay: false; loop: false; volume: 0.5"
           >
             <a-box
               position="2.5 50 0"
@@ -438,6 +489,8 @@
             depth="0.3"
             color="#171717"
             material="shader: flat"
+            class="son-electrique"
+            sound="src: #son-electrique; autoplay: false; loop: false; volume: 0.5"
           >
             <a-box
               position="2.5 50 0"
@@ -611,6 +664,8 @@
             depth="0.3"
             color="#171717"
             material="shader: flat"
+            class="son-electrique"
+            sound="src: #son-electrique; autoplay: false; loop: false; volume: 0.5"
           >
             <a-box
               position="2.5 50 0"
@@ -660,7 +715,7 @@
                   color="#ffdf8a"
                   intensity="0.35"
                   distance="5"
-                  position="0 -0.3 0"
+                  position="0 -0.170 0"
                 ></a-light>
               </a-sphere>
             </a-gltf-model>
@@ -674,124 +729,59 @@
           height="0.03"
           depth="8.55"
           color="#6b3a35"
-        ></a-box>
+        >
+          <a-entity
+            position="-2.649 0.435 -0.974"
+            rotation="0 90 0"
+            scale="10 10 10"
+          >
+            <a-gltf-model src="#couch-glb"></a-gltf-model>
+          </a-entity>
 
-        <!-- PIÉDESTAUX 1m x 1m -->
-        <a-box
-          position="14.7 0.5 14.6"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="16.5 0.5 14.6"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="18.3 0.5 14.6"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="18.3 0.5 16.4"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="21.950 0.5 14.6"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
+          <a-entity
+            position="3.6 0 -3.6"
+            rotation="0 180 0"
+            scale="1.5 1.5 1.5"
+            class="fichiers-a-faire-tomber"
+          >
+            <a-gltf-model src="#files-glb"></a-gltf-model>
+          </a-entity>
 
-        <a-box
-          position="14.7 0.5 16.4"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="16.5 0.5 16.4"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="21.950 0.5 16.4"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
+          <a-entity
+            position="3.6 0 -2.3"
+            rotation="0 180 0"
+            scale="1.5 1.5 1.5"
+            class="fichiers-a-faire-tomber"
+          >
+            <a-gltf-model src="#files-glb"></a-gltf-model>
+          </a-entity>
+
+          <a-entity
+            position="3.6 0 -1"
+            rotation="0 180 0"
+            scale="1.5 1.5 1.5"
+            class="fichiers-a-faire-tomber"
+          >
+            <a-gltf-model src="#files-glb"></a-gltf-model>
+          </a-entity>
+
+          <a-entity
+            position="3.6 0 0.3"
+            rotation="0 180 0"
+            scale="1.5 1.5 1.5"
+            class="fichiers-a-faire-tomber"
+          >
+            <a-gltf-model src="#files-glb"></a-gltf-model>
+          </a-entity>
+        </a-box>
 
         <a-box
-          position="14.7 0.5 18.2"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="16.5 0.5 18.2"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="21.950 0.5 18.2"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-
-        <a-box
-          position="21.950 0.5 20"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-
-        <a-box
-          position="14.7 0.5 21.85"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="16.5 0.5 21.85"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="18.3 0.5 21.85"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
-        ></a-box>
-        <a-box
-          position="21.950 0.5 21.85"
-          width="1"
-          height="1"
-          depth="1"
-          color="#d8d3c4"
+          id="zone-son-boom"
+          position="7.5 -0.075 12"
+          width="6.2"
+          height="0.1"
+          depth="2.5"
+          color="#ff0000"
         ></a-box>
       </a-entity>
     </a-scene>
